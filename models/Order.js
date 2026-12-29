@@ -8,19 +8,26 @@ const orderItemSchema = new mongoose.Schema(
   },
   { _id: false },
 );
+
 const orderSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      // matches mongoose.model('User', ...)
       required: true,
     },
+
     items: [orderItemSchema],
-    total: { type: Number, required: true, min: 0 },
+
+    total: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+
     status: {
       type: String,
-      enum: ["pending", "confirmed", "shipped", "delivered", "cancelled"],
+      enum: ["pending", "shipped", "delivered"],
       default: "pending",
     },
   },
